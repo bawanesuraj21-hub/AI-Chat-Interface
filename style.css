@@ -1,0 +1,571 @@
+*{  
+		margin: 0;  
+		padding: 0;  
+		box-sizing: border-box;  
+		font-family: Arial, sans-serif;  
+	}  
+      
+    body{  
+    	min-height: 100vh;  
+    	background: #0e0e15;  
+    	display: flex;  
+    	justify-content: center;  
+    	align-items: center;  
+    	padding: 20px;  
+    	overflow: hidden;  
+    }  
+
+    body::before{  
+    	content: "";  
+    	position: absolute;  
+        filter: blur(60px);  
+        opacity: 0.5;  
+    	width: 240px;  
+    	height: 200px;  
+    	background: radial-gradient(circle, #ff5a36, transparent 70%);  
+        left: calc(50% - 400px);  
+        top: 20%;  
+        animation: drift1 7s ease-in-out infinite;  
+    }  
+
+    body::after{  
+        content: "";  
+        position: absolute;  
+        filter: blur(60px);  
+        opacity: 0.5;  
+        width: 240px;  
+        height: 220px;  
+        background: radial-gradient(circle, #2e8fff, transparent 70%);  
+        left: calc(50% + 170px);  
+        bottom: 20%;  
+        animation: drift2 7s ease-in-out infinite;  
+    }  
+
+    @keyframes drift1{  
+        0%, 100% { transform: translate(0, 0) scale(1); }  
+        50% { transform: translate(10px, -6px) scale(1.1); }  
+    }  
+
+    @keyframes drift2{  
+        0%, 100% { transform: translate(0, 0) scale(1); }  
+        50% { transform: translate(-10px, 6px) scale(1.08); }  
+    }  
+
+    .container{
+    width:100%;
+    max-width:900px;
+}
+
+a{
+    color: #2563eb;
+}
+
+.subtitle{
+    text-align:center;
+    color:#dadee5;
+    margin-top: -13%;
+    margin-bottom:20px;
+    font-size:30px;
+}
+
+    /* --- REAL OUTER SHADOW GLOW CHANGES --- */
+    .chat-wrapper{  
+    	position: relative;  
+    	width: min(900px, 100%);  
+    	border-radius: 30px;  
+    	padding: 2px; /* Border thickness */
+        /* overflow: hidden KO HATA DIYA TA-KI SHADOW BAHAR DIKHE */
+        background: rgba(255, 255, 255, 0.08); /* Default subltle border */
+    }  
+
+    /* Yeh pseudo-element ab chatbox ke PEECHE hai aur iska size box se bada hai */
+    .chat-wrapper::before{  
+    	content: "";  
+    	position: absolute;  
+    	/* Inset negative karne se yeh box ke bahar tak phail jata hai */
+    	inset: -30px; 
+    	background: radial-gradient(
+            190px circle at calc(var(--x, 0px) + 30px) calc(var(--y, 0px) + 30px),  
+    		#f43a06 10%,  
+    		#fd671b 20%,  
+    		#3d0563 45%, 
+            transparent 100%
+        );  
+		filter: blur(35px); /* Bada blur jo asli soft shadow look dega */
+		opacity: 0;  
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+        z-index: -1; /* Isko peeche bhejna zaroori tha taaki shadow bane */
+    }  
+
+    /* Hover par shadow dikhao */
+    .chat-wrapper:hover::before {
+        opacity: 0.7; /* Jyada tez na lage isliye opacity 0.7 rakhi hai */
+    }
+
+    .chat-bar{  
+    	position: relative;  
+    	background: #060b17; /* Solid background tak-i andar ka area dark rahe */
+    	border-radius: 28px;  
+    	min-height: 120px;  
+    	padding: 18px;  
+    	z-index: 2;  
+    }  
+
+    textarea{  
+    	width: 100%;  
+    	resize: none;  
+    	border: none;  
+    	outline: none;  
+        background: transparent;  
+        color: white;  
+        font-size: 20px;  
+        min-height: 50px;  
+    }  
+
+    textarea::placeholder{  
+    	color: #3b4252;  
+		padding: 2px;  
+    }  
+
+    .bottom{  
+    	display: flex;  
+    	justify-content: space-between;  
+    	align-items: center;  
+    	flex-wrap: wrap;  
+    	gap: 12px;  
+    	margin-top: 15px;  
+    }  
+
+    .left,  
+    .right{  
+    	display: flex;  
+    	gap: 10px;  
+    	flex-wrap: wrap;  
+    }  
+
+    .btn{  
+    	border: none;  
+    	background: #0f172a;  
+    	color: white;  
+    	padding: 12px 18px;  
+    	border-radius: 50px;  
+    	cursor: pointer;  
+    	transition: 0.3s;  
+        font-size: 25px;
+    }  
+
+    .btn:hover{  
+    	background-color: rgba(50, 51, 116, 0.541);
+        transform: translateY(-2px);
+    }  
+
+    .dropdown{
+        position: relative;
+        width: 220px;
+    }
+
+    .dropdown-btn{
+        width: 70%;
+        height: 52px;
+
+        border: none;
+        outline: none;
+        cursor: pointer;
+        border-radius: 30px;
+        background: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+        font-size: 16px;
+        transition: .3s;
+    }
+
+    .dropdown-btn:hover{
+        background: #1b2948;
+        transform: translateY(-2px);
+    }
+
+    .dropdown-menu{
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #0f172a;
+        border-radius: 18px;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: .25s;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    }
+
+    .dropdown.active .dropdown-menu{
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .dropdown-menu div{
+        padding: 15px 20px;
+        color: white;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .dropdown-menu div:hover{
+        background: #3e5890;
+    }
+
+    .selected{
+        background: #2563eb;
+    }
+
+    .send-btn{  
+        width:50px;  
+        height: 50px;  
+        border: none;  
+        border-radius: 50%;  
+        cursor: pointer;  
+        color: white;  
+        font-size: 20px;  
+        background: #0f172a;  
+        transition: 0.3s;
+    }  
+
+	.send-btn:hover{  
+        transform: translateY(-2px);
+		background: rgba(50, 51, 116, 0.541);  
+		color: #fcfdfd;  
+	}  
+
+    .send-btn img{  
+        width: 30px;  
+        height: 30px;  
+        object-fit: contain;  
+        transition: opacity .3s ease;
+    }
+
+    .send-btn:hover img{
+        transform: scale(1.1);
+    }
+
+    .voice-btn{  
+        border: none;  
+        border-radius: 20px;  
+        cursor: pointer;  
+        color: white;  
+        font-size: 15px;  
+        background: #0f172a;  
+        transition: 0.3s;
+        padding: 12px 20px;
+    }  
+
+    .voice-btn:hover{
+        background-color: rgba(50, 51, 116, 0.541);
+        transform: translateY(-2px);
+    }
+
+    .voice-btn img{
+
+    width:20px;
+
+    height:20px;
+
+    object-fit:contain;
+    
+}
+
+    @media(max-width: 768px){  
+        textarea{  
+            font-size: 16px;  
+        }  
+
+        .bottom{  
+            flex-direction: column;  
+            align-items: flex-start;  
+        }  
+
+        .right{  
+            width: 100%;  
+            justify-content: flex-end;  
+        }  
+    }  
+
+    .sidebar{
+
+    width:280px;
+
+    background:#192335;
+
+    border-right:1px solid rgba(255,255,255,.08);
+
+    padding:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    margin-top:30px;
+}
+
+h1{
+    color: white;
+    font-size: 30px;
+    margin-top: 30px;
+}
+
+#newChatBtn{
+
+    border:none;
+
+    background:
+    linear-gradient(
+    180deg,
+    rgba(255,255,255,0.35),
+    rgba(255,255,255,0.08)
+    );
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid
+    rgba(255,255,255,0.35);
+
+    cursor:pointer;
+
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(255,255,255,0.15),
+    0 10px 30px rgba(0, 0, 0, 0.25);
+
+    transition: all .3s ease;
+    overflow: hidden;
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:15px;
+
+    font-size:15px;
+}
+
+#newChatBtn:hover{
+    transform: translateY(-2px);
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 6px rgba(255,255,255,0.2),
+    0 15px 40px rgba(0, 0, 0, 0.15);
+
+}
+
+#themeBtn{
+    border:none;
+
+    background:
+    linear-gradient(
+    180deg,
+    rgba(255,255,255,0.35),
+    rgba(255,255,255,0.08)
+    );
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid
+    rgba(255,255,255,0.35);
+
+    cursor:pointer;
+
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(255,255,255,0.15),
+    0 10px 30px rgba(0, 0, 0, 0.25);
+
+    transition: all .3s ease;
+    overflow: hidden;
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:15px;
+
+    font-size:15px;
+}
+
+#themeBtn:hover{
+    transform: translateY(-2px);
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 6px rgba(255,255,255,0.2),
+    0 15px 40px rgba(0, 0, 0, 0.15);
+
+}
+
+#clearHistoryBtn{
+
+width:100%;
+
+padding:12px;
+
+border:none;
+
+border-radius:14px;
+
+background:#dc2626;
+
+color:white;
+
+cursor:pointer;
+
+margin-top:10px;
+}
+
+#clearHistoryBtn:hover{
+    transform: translateY(-2px);
+    background:#dc2626;
+}
+
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1000;
+
+    width:50px;
+    height:50px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#111827;
+    color:white;
+
+    font-size:24px;
+    cursor:pointer;
+}
+
+.menu-btn:hover{
+    transform: translateY(-2px);
+    background: #1b2948;
+}
+
+.sidebar{
+    width: 0;
+
+    min-width: 0;
+
+    height: 100vh;
+
+    overflow: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.4s 
+    cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+
+    background: #1f242d;
+
+    border-right: none;
+
+    padding: 0;
+}
+
+.sidebar.active{
+    width: 280px;
+    min-width: 280px;
+    padding: 20px;
+    margin-right: 80px;
+    transform: translateX(0);
+    border-right: 1px solid rgba(255, 255, 255, .08);
+}
+
+.main-chat.shift{
+    margin-left: 280px;
+    width: calc(100% - 300px);
+}
+
+/* Typing Animation */
+
+.typing{
+
+    display:flex;
+
+    gap:5px;
+
+    padding:15px;
+
+    background:#111827;
+
+    border-radius:15px;
+
+    width:fit-content;
+}
+
+.typing span{
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:white;
+
+    animation:bounce 1.2s infinite;
+}
+
+.typing span:nth-child(2){
+
+    animation-delay:.2s;
+}
+
+.typing span:nth-child(3){
+
+    animation-delay:.4s;
+}
+
+@keyframes bounce{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+        opacity:.4;
+    }
+
+    50%{
+
+        transform:translateY(-6px);
+
+        opacity:1;
+    }
+
+}
+
+/* Message Animation */
+
+.user-message,
+.bot-message{
+
+    animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+}
